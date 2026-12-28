@@ -89,3 +89,21 @@ Microsoft authentication, if added, must use an appropriate official OAuth flow 
 Minecraft is a trademark of Mojang Studios / Microsoft. This is an independent, unofficial project and is not affiliated with or endorsed by Mojang or Microsoft. Review the Minecraft EULA and usage guidelines before distributing or operating a public launcher.
 
 CheerpJ licensing depends on the use case. Community use is limited to the cases described by Leaning Technologies and requires the applicable attribution. Review the current [CheerpJ licensing terms](https://cheerpj.com/docs/licensing) before public deployment. Do not assume that a public demo or distribution is automatically covered.
+
+
+## GitHub Pages blank-page fix (v0.1.1)
+
+This build uses relative asset paths (`base: "./"`) so it works whether the repository is
+published at the domain root or under `/minecraft-browser/` (or another repository name).
+
+If GitHub Pages still shows a blank page:
+
+1. Open repository **Settings → Pages**.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Open the **Actions** tab and confirm the latest `Deploy to GitHub Pages` workflow completed successfully.
+4. Open the deployed site and hard-refresh it (Ctrl+F5).
+5. If it still fails, open browser DevTools → Console and Network. A 404 for an `assets/*.js`
+   file usually means a stale deployment or an incorrect Pages base path.
+
+Do not deploy the repository root as a plain static folder: this is a Vite app and must be built
+by the included GitHub Actions workflow (`npm run build`).
